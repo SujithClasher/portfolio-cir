@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: #f4f7fa;
+    color: #0b1f3a;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    background-color: #090f1a;
+    color: #e2e8f0;
+  }
+}
+
+/* Subtle Bureau Blueprint / Dot Grid Canvas */
+.bureau-grid-bg {
+  background-color: #f4f7fa;
+  background-image:
+    radial-gradient(rgba(11, 31, 58, 0.08) 1px, transparent 1px),
+    linear-gradient(to right, rgba(11, 31, 58, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 31, 58, 0.025) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+}
+
+.dark .bureau-grid-bg {
+  background-color: #090f1a;
+  background-image:
+    radial-gradient(rgba(0, 166, 202, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(30, 41, 59, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.45) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean custom scrollbars inside code/SQL panels */
+.bureau-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.bureau-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bureau-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0b1f3a !important;
+  }
+}
